@@ -1,0 +1,16 @@
+# local config and secrets
+config.json
+.env
+
+# runtime state
+state.json
+state.json.tmp
+bot.log
+*.log
+
+# python
+__pycache__/
+*.pyc
+
+# macos
+.DS_Store

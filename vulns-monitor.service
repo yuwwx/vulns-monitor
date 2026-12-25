@@ -1,0 +1,21 @@
+[Unit]
+Description=vulns-monitor: cve.now feeds to Telegram
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vulns-monitor
+ExecStart=/usr/bin/python3 /opt/vulns-monitor/bot.py
+EnvironmentFile=/opt/vulns-monitor/.env
+Restart=always
+RestartSec=30
+User=vulns
+# hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/vulns-monitor
+
+[Install]
+WantedBy=multi-user.target

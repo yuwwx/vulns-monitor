@@ -1,0 +1,30 @@
+{
+  "interval_minutes": 60,
+  "align_to_clock": true,
+  "start_date": "2026-12-01T00:00:00Z",
+  "cve_now_api_key": "",
+  "per_feed_limit": 200,
+  "state_file": "state.json",
+  "telegram": {
+    "bot_token": "",
+    "chat_id": "",
+    "send_delay_seconds": 1.0,
+    "batch_items": 1
+  },
+  "feeds": [
+    {
+      "key": "kev",
+      "name": "CISA KEV",
+      "url": "https://cve.now/feed?kev=true&format=json",
+      "format": "jsonfeed",
+      "label": "KEV"
+    },
+    {
+      "key": "early-warnings",
+      "name": "Early warnings",
+      "url": "https://cve.now/api/v1/early-warnings",
+      "format": "cve_now_list",
+      "label": "Early warning"
+    }
+  ]
+}
